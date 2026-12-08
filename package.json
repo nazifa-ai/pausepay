@@ -1,0 +1,19 @@
+{
+  "name": "pausepay",
+  "version": "1.0.0",
+  "description": "PausePay — Check suspicious texts, links, and UPI requests before you tap or pay.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4"
+  }
+}
