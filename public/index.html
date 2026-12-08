@@ -7,105 +7,141 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <div class="brand">
-        <div class="logo-mark" aria-hidden="true">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" data-view="homeView" type="button">
+        <span class="logo-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        </div>
-        <div>
-          <h1>PausePay</h1>
-          <p>Check Before You Click. Verify Before You Pay.</p>
-        </div>
-      </div>
-      <nav class="nav" aria-label="Primary navigation">
+        </span>
+        <span class="brand-text">
+          <strong>PausePay</strong>
+          <small>Check Before You Click. Verify Before You Pay.</small>
+        </span>
+      </button>
+
+      <nav class="nav-pills" aria-label="Primary navigation">
         <button class="nav-tab active" data-view="homeView" type="button">Home</button>
         <button class="nav-tab" data-view="messageView" type="button">Message Check</button>
-        <button class="nav-tab" data-view="linkQrView" type="button">Link &amp; QR Check</button>
-        <button class="nav-tab" data-view="amlLabView" type="button">Adversarial ML Lab</button>
+        <button class="nav-tab" data-view="linkQrView" type="button">Link &amp; QR</button>
+        <button class="nav-tab" data-view="amlLabView" type="button">ML &amp; Adversarial Lab</button>
         <button class="nav-tab" data-view="guideView" type="button">Safety Guide</button>
       </nav>
+
+      <a class="sos-pill" href="tel:1930" title="National Cyber Crime Helpline">
+        <span class="sos-dot" aria-hidden="true"></span>
+        <span>Helpline <strong>1930</strong></span>
+      </a>
     </div>
   </header>
 
-  <!-- 1. HOME SCREEN -->
-  <main id="homeView" class="container home-stack">
-    <section class="card hero-card">
-      <span class="eyebrow">Privacy-First Citizen Digital Safety</span>
-      <h2>PausePay — Check Before You Click. Verify Before You Pay.</h2>
-      <p class="hero-copy">
-        PausePay helps everyday citizens pause and verify suspicious SMS messages, WhatsApp forwards, walk-in interview invites, unknown links, and QR codes before tapping, sharing an OTP, or transferring money.
-      </p>
+  <!-- 1. HOME VIEW -->
+  <main id="homeView" class="page-wrap">
+    <section class="hero-panel">
+      <div class="hero-top">
+        <span class="trust-badge">Offline &amp; Private &bull; Trained on 5,574+ Messages &bull; Zero External AI APIs</span>
+        <h2>Pause before you tap a link,<br/>scan a QR, or trust a job invite.</h2>
+        <p class="hero-sub">
+          PausePay explains <strong>why</strong> a message, walk-in interview invite, link, or UPI QR code looks risky—and tells you <strong>what the scammer will ask next</strong> and <strong>what to do right now</strong>.
+        </p>
+      </div>
 
-      <div class="action-cards">
-        <button class="action-card" data-jump="messageView" type="button">
-          <div class="card-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <div class="home-cards">
+        <button class="feature-card" data-jump="messageView" type="button">
+          <div class="fc-icon fc-teal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
-          <strong>Check a Message</strong>
-          <span>Inspect SMS, WhatsApp chats, job/interview invites, or call transcripts.</span>
+          <div class="fc-body">
+            <strong>Check a Message or Job Offer</strong>
+            <span>Inspect SMS, WhatsApp forwards, walk-in interview baits, or voice-dictated calls.</span>
+          </div>
+          <span class="fc-arrow" aria-hidden="true">&rarr;</span>
         </button>
-        <button class="action-card" data-jump="linkQrView" data-focus="quickUrlInput" type="button">
-          <div class="card-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+
+        <button class="feature-card" data-jump="linkQrView" data-focus="quickUrlInput" type="button">
+          <div class="fc-icon fc-blue" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </div>
-          <strong>Inspect a Link</strong>
-          <span>Check website links for lookalike bank spelling, hidden characters, or .apk downloads.</span>
+          <div class="fc-body">
+            <strong>Inspect a Website Link</strong>
+            <span>Detect fake bank lookalikes, Cyrillic homoglyphs, redirects, and .apk files safely.</span>
+          </div>
+          <span class="fc-arrow" aria-hidden="true">&rarr;</span>
         </button>
-        <button class="action-card" data-jump="linkQrView" data-focus="qrFileInput" type="button">
-          <div class="card-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-7"/></svg>
+
+        <button class="feature-card" data-jump="linkQrView" data-focus="qrFileInput" type="button">
+          <div class="fc-icon fc-amber" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-7"/></svg>
           </div>
-          <strong>Scan a QR Code</strong>
-          <span>Upload a QR image to see its hidden UPI ID, amount, or link before any app opens it.</span>
+          <div class="fc-body">
+            <strong>Decode a QR Code Safely</strong>
+            <span>Preview the hidden UPI ID, amount, or link inside any QR image before paying.</span>
+          </div>
+          <span class="fc-arrow" aria-hidden="true">&rarr;</span>
         </button>
       </div>
     </section>
 
-    <section class="emergency-banner" aria-label="Cybercrime emergency assistance">
-      <div>
-        <strong>Already clicked, shared an OTP, or lost money?</strong>
-        <p>Call <strong>1930</strong> right away (National Cyber Crime Helpline) or file a report at <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>.</p>
+    <section class="sos-strip">
+      <div class="sos-strip-text">
+        <strong>Already clicked, shared an OTP, or sent money?</strong>
+        <span>Call <strong>1930</strong> in the golden hour to freeze fraudulent transfers, or file directly on cybercrime.gov.in.</span>
       </div>
-      <div class="emergency-links">
-        <a class="btn-danger-outline" href="tel:1930">Call 1930</a>
-        <a class="btn-outline" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>
-        <a class="btn-outline" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">Sanchar Saathi</a>
+      <div class="sos-actions">
+        <a class="btn btn-danger" href="tel:1930">Call 1930 Now</a>
+        <a class="btn btn-soft" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>
+        <a class="btn btn-soft" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">Sanchar Saathi</a>
       </div>
     </section>
 
-    <section class="two-cols">
-      <div class="card">
-        <h3>How Detection Works</h3>
-        <p class="body-sm">
-          PausePay combines text normalization (catching disguised spelling like <code>K.Y.C</code> and lookalike non-English letters), behavioral rules (checking urgency, threats, OTP/PIN requests, and unverified recruitment lures), and link/UPI parsing to explain <em>why</em> something looks risky—not just flash a label.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Privacy Notice</h3>
-        <p class="body-sm">
-          No account or login is needed. Messages, links, and QR images are checked locally on this server/device without calling external AI APIs, without storing a database of your texts, and without ever opening links or initiating payments automatically.
-        </p>
-      </div>
+    <section class="info-trio">
+      <article class="panel">
+        <span class="step-num">01</span>
+        <h3>Normalize &amp; Unmask</h3>
+        <p>Strips zero-width tricks, recovers split words like <code>K.Y.C</code>, catches Cyrillic bank spoofing, and flags checker-manipulation attempts.</p>
+      </article>
+      <article class="panel">
+        <span class="step-num">02</span>
+        <h3>Hybrid ML + Context</h3>
+        <p>Combines an adversarially trained TF-IDF Logistic Regression model (UCI + Indian fraud corpus) with 4-tier recruitment and UPI checks.</p>
+      </article>
+      <article class="panel">
+        <span class="step-num">03</span>
+        <h3>Explain &amp; Act</h3>
+        <p>Highlights exact triggers, forecasts the scammer's next move, gives an Ask-Back verification question, and prepares a 1930 report.</p>
+      </article>
     </section>
   </main>
 
-  <!-- 2. MESSAGE CHECK -->
-  <section id="messageView" class="container layout hidden">
-    <section class="card">
-      <div class="card-head">
-        <h2>Paste message or job invite</h2>
-        <span class="muted">Processed locally</span>
+  <!-- 2. MESSAGE CHECK VIEW -->
+  <section id="messageView" class="page-wrap workspace-grid hidden">
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Message &amp; Recruitment Checker</h2>
+          <p class="panel-sub">Analyzed locally—nothing is saved or sent to external AI APIs.</p>
+        </div>
       </div>
 
       <div>
-        <span class="label-sm">Try a realistic example:</span>
+        <span class="field-caption">Load a real-world example</span>
         <div id="scenarioButtons" class="chip-row"></div>
       </div>
 
-      <div class="row-2">
+      <div class="field-group">
+        <div class="label-between">
+          <label for="messageInput">Paste SMS, WhatsApp forward, job invite, or call transcript</label>
+          <button id="dictateBtn" class="btn btn-ghost btn-xs" type="button">Speak / Dictate</button>
+        </div>
+        <textarea
+          id="messageInput"
+          rows="8"
+          placeholder="Paste the message here—English, Hindi-English (Hinglish), links, or UPI IDs..."
+        ></textarea>
+      </div>
+
+      <div class="two-fields">
         <div>
-          <label for="channelSelect">Where did you receive it?</label>
+          <label for="channelSelect">Source Channel</label>
           <select id="channelSelect">
             <option value="WhatsApp">WhatsApp</option>
             <option value="SMS">SMS</option>
@@ -115,193 +151,198 @@
           </select>
         </div>
         <div>
-          <label for="senderInput">Sender number or ID (optional)</label>
+          <label for="senderInput">Sender Number / ID (optional)</label>
           <input id="senderInput" type="text" placeholder="e.g. +91 90000 11223 or VM-HDFCALRT" />
         </div>
       </div>
 
-      <div>
-        <div class="label-between">
-          <label for="messageInput">Message, recruitment invite, link, or call notes</label>
-          <button id="dictateBtn" class="btn-outline btn-xs" type="button">Speak / Dictate</button>
+      <details class="context-accordion">
+        <summary>Optional context: Did you already click, share OTP, or pay?</summary>
+        <div class="two-fields" style="margin-top:10px">
+          <div>
+            <label for="alreadyHappenedSelect">What already happened?</label>
+            <select id="alreadyHappenedSelect">
+              <option value="none">Nothing yet — checking first</option>
+              <option value="clicked_link">I already clicked the link</option>
+              <option value="shared_otp">I shared an OTP / PIN / CVV</option>
+              <option value="sent_money">I already sent money / UPI</option>
+              <option value="installed_apk">I installed an .apk / AnyDesk</option>
+              <option value="walkin_visit">I am going for a walk-in interview</option>
+            </select>
+          </div>
+          <div>
+            <label for="expectingSelect">Were you expecting this?</label>
+            <select id="expectingSelect">
+              <option value="none">Not expecting / unsure</option>
+              <option value="job">Yes — job / internship update</option>
+              <option value="delivery_refund">Yes — parcel or refund</option>
+            </select>
+          </div>
         </div>
-        <textarea
-          id="messageInput"
-          rows="8"
-          placeholder="Paste any suspicious SMS, WhatsApp forward, walk-in interview message, payment request, or Hindi-English text..."
-        ></textarea>
-      </div>
+      </details>
 
-      <div class="row-2">
-        <div>
-          <label for="alreadyHappenedSelect">Already happened? (optional)</label>
-          <select id="alreadyHappenedSelect">
-            <option value="none">Nothing yet — just checking</option>
-            <option value="clicked_link">I already clicked the link</option>
-            <option value="shared_otp">I shared an OTP / PIN / CVV</option>
-            <option value="sent_money">I already sent money / UPI</option>
-            <option value="installed_apk">I installed an .apk / AnyDesk</option>
-            <option value="walkin_visit">I am going for a walk-in interview</option>
-          </select>
-        </div>
-        <div>
-          <label for="expectingSelect">Were you expecting this?</label>
-          <select id="expectingSelect">
-            <option value="none">Not expecting / unsure</option>
-            <option value="job">Yes — job / internship update</option>
-            <option value="delivery_refund">Yes — parcel or refund</option>
-          </select>
-        </div>
+      <div class="cta-bar">
+        <button id="checkBtn" class="btn btn-primary btn-grow" type="button">Analyze Message</button>
+        <button id="clearBtn" class="btn btn-soft" type="button">Clear</button>
       </div>
-
-      <div class="actions-bar">
-        <button id="checkBtn" class="btn-primary" type="button">Check Message</button>
-        <button id="clearBtn" class="btn-outline" type="button">Clear</button>
-      </div>
-      <div id="messageError" class="error-box hidden" role="alert"></div>
+      <div id="messageError" class="alert-error hidden" role="alert"></div>
     </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>Safety Assessment</h2>
-        <span id="checkedTime" class="muted">Waiting for input</span>
+    <section class="panel result-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Safety Assessment</h2>
+          <p id="checkedTime" class="panel-sub">Ready for analysis</p>
+        </div>
       </div>
 
-      <div id="emptyState" class="empty-box">
-        <h3>Not sure if a message or interview invite is genuine?</h3>
-        <p>Paste it on the left or pick an example. PausePay checks combinations of behavioral signals across financial, phishing, malware, delivery, and recruitment fraud.</p>
-        <ul>
-          <li>Explains what was detected and which exact words triggered it</li>
-          <li>Distinguishes verified employer info from missing or suspicious recruitment clues</li>
-          <li>Avoids false alarms on legitimate bank warnings like "Never share OTP"</li>
-        </ul>
+      <div id="emptyState" class="empty-placeholder">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Paste a message or pick an example on the left</h3>
+        <p>PausePay checks behavioral tactics, lookalike URLs, UPI traps, walk-in interview lures, and local ML features together—giving you clear reasons and safe next steps.</p>
       </div>
 
-      <div id="resultWrap" class="result-wrap hidden">
-        <!-- Golden-Hour Damage Control (only when user selected an already-happened event) -->
-        <div id="goldenHourBox" class="golden-hour-box hidden"></div>
+      <div id="resultWrap" class="result-stack hidden">
+        <div id="goldenHourBox" class="golden-hour hidden"></div>
 
-        <!-- 1. Risk classification & 2. Summary -->
-        <div id="verdictBox" class="verdict-box">
-          <div>
-            <span id="verdictTier" class="tier-pill">--</span>
-            <h3 id="verdictHeadline">--</h3>
-            <p id="verdictSummary"></p>
+        <div id="verdictBox" class="verdict-banner">
+          <div class="verdict-top-row">
+            <span id="verdictTier" class="tier-badge">--</span>
+            <span id="verdictCategoryPill" class="meta-chip">--</span>
+          </div>
+          <h3 id="verdictHeadline">--</h3>
+          <p id="verdictSummary"></p>
+        </div>
+
+        <div class="result-tabs" role="tablist">
+          <button class="subtab active" data-tab="overviewTab" type="button">Overview &amp; Clues</button>
+          <button class="subtab" data-tab="actionsTab" type="button">What To Do Next</button>
+          <button class="subtab" data-tab="deepTab" type="button">Links, Job &amp; ML</button>
+          <button class="subtab" data-tab="reportTab" type="button">Warn &amp; Report</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW & CLUES -->
+        <div id="overviewTab" class="subpanel active stack-sm">
+          <div class="subcard">
+            <span class="field-caption">Highlighted Triggers in Message</span>
+            <div id="highlightedText" class="highlight-box"></div>
+          </div>
+
+          <div class="subcard">
+            <span class="field-caption">Why This Was Flagged</span>
+            <ul id="whyList" class="bullet-list"></ul>
+          </div>
+
+          <div id="counterEvidenceWrap" class="subcard subcard-mint hidden">
+            <span class="field-caption">Reassuring / Counter-Evidence Signals</span>
+            <ul id="counterEvidenceList" class="bullet-list"></ul>
+          </div>
+
+          <div class="subcard">
+            <span class="field-caption">What Could Happen If You Proceed</span>
+            <ul id="consequenceList" class="bullet-list"></ul>
           </div>
         </div>
 
-        <!-- 3. Highlighted suspicious content -->
-        <div class="section-box">
-          <span class="label-sm">Highlighted words &amp; patterns in your message</span>
-          <div id="highlightedText" class="highlight-preview"></div>
-        </div>
-
-        <!-- 4. Detected warning signs, counter-evidence & 5. Explanation -->
-        <div class="section-box">
-          <span class="label-sm">Why this was flagged</span>
-          <ul id="whyList" class="clean-list"></ul>
-          <div id="counterEvidenceWrap" class="hidden">
-            <span class="label-sm mt-10">Reassuring / Counter-Evidence Signals</span>
-            <ul id="counterEvidenceList" class="clean-list"></ul>
+        <!-- TAB 2: WHAT TO DO NEXT -->
+        <div id="actionsTab" class="subpanel stack-sm">
+          <div class="subcard subcard-accent">
+            <span class="field-caption">What the Sender Will Likely Ask Next</span>
+            <p id="nextMoveText" class="body-sm"></p>
+            <div class="label-between" style="margin-top:12px">
+              <span class="field-caption" style="margin:0">Ask-Back Verification Question</span>
+              <button id="copyAskBackBtn" class="btn btn-soft btn-xs" type="button">Copy Question</button>
+            </div>
+            <pre id="askBackText" class="code-text"></pre>
           </div>
-          <span class="label-sm mt-10">What could happen if you proceed</span>
-          <ul id="consequenceList" class="clean-list"></ul>
-        </div>
 
-        <!-- Next-Move Forecast & Ask-Back Verifier -->
-        <div class="section-box">
-          <span class="label-sm">What the sender will likely ask next</span>
-          <p id="nextMoveText" class="body-sm"></p>
-          <div class="label-between mt-10">
-            <span class="label-sm">Ask-Back Question (to verify the sender)</span>
-            <button id="copyAskBackBtn" class="btn-outline btn-xs" type="button">Copy Question</button>
-          </div>
-          <pre id="askBackText" class="plain-pre"></pre>
-        </div>
-
-        <!-- Recruitment breakdown (only when job/interview text detected) -->
-        <div id="recruitmentBox" class="section-box hidden">
-          <span class="label-sm">Recruitment &amp; Walk-In Verification Breakdown</span>
-          <div id="recruitmentContent" class="recruit-grid"></div>
-        </div>
-
-        <!-- 6. Recommended actions & 7. Reporting options -->
-        <div class="subtabs" role="tablist">
-          <button class="subtab active" data-tab="stepsTab" type="button">What to do</button>
-          <button class="subtab" data-tab="techTab" type="button">Links &amp; UPI</button>
-          <button class="subtab" data-tab="reportTab" type="button">Family Warning &amp; Report</button>
-        </div>
-
-        <div id="stepsTab" class="subpanel active">
-          <div class="two-boxes">
-            <div class="do-box">
-              <h4>What you should do</h4>
+          <div class="do-avoid-grid">
+            <div class="do-card">
+              <h4>Recommended Actions</h4>
               <ul id="doList"></ul>
             </div>
-            <div class="avoid-box">
-              <h4>What to avoid</h4>
+            <div class="avoid-card">
+              <h4>Avoid Doing This</h4>
               <ul id="avoidList"></ul>
             </div>
           </div>
-          <div id="reportLinksList" class="helpline-grid"></div>
+
+          <div class="subcard">
+            <span class="field-caption">Official Assistance &amp; Reporting</span>
+            <div id="reportLinksList" class="helpline-chips"></div>
+          </div>
         </div>
 
-        <div id="techTab" class="subpanel">
-          <div id="detailsContent" class="stack"></div>
+        <!-- TAB 3: DEEP DETAILS (RECRUITMENT / URL / UPI / ML) -->
+        <div id="deepTab" class="subpanel stack-sm">
+          <div id="recruitmentBox" class="subcard hidden">
+            <span class="field-caption">Walk-In &amp; Recruitment Evidence Breakdown</span>
+            <div id="recruitmentContent" class="recruit-matrix"></div>
+          </div>
+          <div id="detailsContent" class="stack-sm"></div>
         </div>
 
-        <div id="reportTab" class="subpanel">
-          <div class="stack">
-            <div class="section-box">
-              <div class="label-between">
-                <span class="label-sm">Family Safety Message</span>
-                <button id="copyFamilyBtn" class="btn-outline btn-xs" type="button">Copy Warning</button>
-              </div>
-              <pre id="familyText" class="plain-pre"></pre>
+        <!-- TAB 4: SHARE & REPORT -->
+        <div id="reportTab" class="subpanel stack-sm">
+          <div class="subcard">
+            <div class="label-between">
+              <span class="field-caption" style="margin:0">Family Safety Warning</span>
+              <button id="copyFamilyBtn" class="btn btn-soft btn-xs" type="button">Copy Warning</button>
             </div>
-            <div class="section-box">
-              <div class="label-between">
-                <span class="label-sm">Incident Summary (for 1930 / cybercrime.gov.in)</span>
-                <div class="btn-group">
-                  <button id="copyIncidentBtn" class="btn-outline btn-xs" type="button">Copy Report</button>
-                  <button id="downloadIncidentBtn" class="btn-outline btn-xs" type="button">Save .txt</button>
-                </div>
+            <pre id="familyText" class="code-text" style="margin-top:8px"></pre>
+          </div>
+
+          <div class="subcard">
+            <div class="label-between">
+              <span class="field-caption" style="margin:0">Incident Summary (for 1930 / cybercrime.gov.in)</span>
+              <div class="btn-group">
+                <button id="copyIncidentBtn" class="btn btn-soft btn-xs" type="button">Copy</button>
+                <button id="downloadIncidentBtn" class="btn btn-soft btn-xs" type="button">Save .txt</button>
               </div>
-              <pre id="incidentText" class="plain-pre"></pre>
             </div>
+            <pre id="incidentText" class="code-text" style="margin-top:8px"></pre>
           </div>
         </div>
       </div>
     </section>
   </section>
 
-  <!-- 3. LINK & QR CODE INSPECTOR -->
-  <section id="linkQrView" class="container layout hidden">
-    <section class="card">
-      <div class="card-head">
-        <h2>Inspect a Link</h2>
-        <span class="muted">Does not open the website</span>
+  <!-- 3. LINK & QR INSPECTOR -->
+  <section id="linkQrView" class="page-wrap workspace-grid hidden">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Link Safety Inspector</h2>
+          <p class="panel-sub">Inspects domains statically without ever opening the webpage.</p>
+        </div>
       </div>
+
       <div class="chip-row">
-        <button class="chip-btn preset-url" data-url="https://hdfcb&#x0430;nk-kyc-update.top/verify" type="button">Fake Cyrillic HDFC link</button>
+        <button class="chip-btn preset-url" data-url="https://hdfcb&#x0430;nk-kyc-update.top/verify" type="button">Cyrillic HDFC Lookalike</button>
         <button class="chip-btn preset-url" data-url="https://sbi.login-verify.xyz:8443/auth?redirect=http://198.51.100.2/steal" type="button">Port + Redirect + Subdomain</button>
-        <button class="chip-btn preset-url" data-url="https://www.sbi.co.in" type="button">Official SBI website</button>
+        <button class="chip-btn preset-url" data-url="https://www.sbi.co.in" type="button">Official SBI Domain</button>
       </div>
-      <div class="link-row">
-        <input id="quickUrlInput" type="text" placeholder="Paste any URL or domain (e.g. https://example.com)" />
-        <button id="quickUrlBtn" class="btn-primary" type="button">Inspect Link</button>
+
+      <div class="inline-form">
+        <input id="quickUrlInput" type="text" placeholder="Paste any website link (e.g. https://example.com)" />
+        <button id="quickUrlBtn" class="btn btn-primary" type="button">Inspect Link</button>
       </div>
+
       <div id="quickUrlResult"></div>
     </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>QR Code Inspector</h2>
-        <span class="muted">Decodes locally without paying or opening links</span>
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Safe QR Code Inspector</h2>
+          <p class="panel-sub">Decodes QR images in your browser before any payment app sees them.</p>
+        </div>
       </div>
 
       <div>
-        <span class="label-sm">Try a real sample QR image:</span>
+        <span class="field-caption">Try a real generated QR sample</span>
         <div class="chip-row">
           <button class="chip-btn sample-qr-btn" data-sample="upi_trap" type="button">Sample: UPI Refund QR Trap</button>
           <button class="chip-btn sample-qr-btn" data-sample="apk_link" type="button">Sample: Fake RTO .APK QR</button>
@@ -309,37 +350,40 @@
         </div>
       </div>
 
-      <div id="qrDropzone" class="dropzone">
+      <div id="qrDropzone" class="qr-dropzone">
         <input id="qrFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
-        <p><strong>Drop a QR code image here</strong> or <button id="qrBrowseBtn" class="link-btn" type="button">choose an image (PNG, JPG, WebP)</button></p>
-        <p class="muted">Decoded completely inside your browser using jsQR before any payment app sees it.</p>
+        <p><strong>Drop a QR image here</strong> or <button id="qrBrowseBtn" class="text-link-btn" type="button">browse PNG / JPG / WebP</button></p>
+        <span class="panel-sub">Decoded locally with jsQR &bull; Max 5 MB &bull; Never opens links or pays automatically</span>
       </div>
 
-      <div id="qrError" class="error-box hidden" role="alert"></div>
-      <div id="qrPreviewRow" class="qr-preview-row hidden">
-        <img id="qrThumb" alt="Uploaded QR code preview" />
-        <div id="qrResultBox" class="stack" style="flex:1"></div>
+      <div id="qrError" class="alert-error hidden" role="alert"></div>
+      <div id="qrPreviewRow" class="qr-result-wrap hidden">
+        <img id="qrThumb" alt="Uploaded QR preview" />
+        <div id="qrResultBox" class="stack-sm" style="flex:1"></div>
       </div>
     </section>
   </section>
 
-  <!-- 4. ADVERSARIAL ML LAB -->
-  <section id="amlLabView" class="container home-stack hidden">
-    <section class="card">
-      <div class="card-head">
-        <h2>Adversarial Machine Learning &mdash; Attack vs. Defense Lab</h2>
-        <span class="muted">Trained on UCI SMS Spam Collection (5,574 real messages) + Indian fraud corpus</span>
+  <!-- 4. ML & ADVERSARIAL LAB -->
+  <section id="amlLabView" class="page-wrap stack-md hidden">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Adversarial Machine Learning &mdash; Attack vs. Defense Lab</h2>
+          <p class="panel-sub">Trained locally on the UCI SMS Spam Collection (5,574 real messages) + Indian fraud corpus</p>
+        </div>
       </div>
+
       <p class="body-sm">
-        Scammers actively attack naive ML spam filters using homoglyph letters, invisible zero-width characters, token splitting (<code>K.Y.C</code>), and polite padding. Test how an <strong>Undefended Naive Bayes</strong> classifier fails under attack compared to <strong>PausePay's Adversarially Normalized TF-IDF Logistic Regression + Behavioral Hybrid</strong>.
+        Scammers try to evade ML spam filters using homoglyph characters, invisible zero-width spaces, word splitting (<code>K.Y.C</code>), and polite filler padding. Test any message below to compare an <strong>Undefended Naive Bayes</strong> baseline against <strong>PausePay's Adversarially Trained Hybrid Pipeline</strong>.
       </p>
 
-      <div class="row-2">
+      <div class="aml-controls">
         <div>
-          <label for="amlInputText">Scam message to perturb</label>
+          <label for="amlInputText">Message to perturb</label>
           <textarea id="amlInputText" rows="4">Urgent: Your SBI KYC has expired. Account will be blocked within 2 hours. Click http://sbi-kyc-update.xyz and share OTP.</textarea>
         </div>
-        <div class="stack">
+        <div class="stack-sm">
           <div>
             <label for="amlAttackSelect">Adversarial Evasion Attack</label>
             <select id="amlAttackSelect">
@@ -350,27 +394,29 @@
               <option value="BENIGN_PADDING">Adversarial Benign Padding</option>
             </select>
           </div>
-          <div class="actions-bar">
-            <button id="runAmlAttackBtn" class="btn-primary" type="button">Run Attack vs. Defense</button>
-            <button id="refreshAmlMetricsBtn" class="btn-outline" type="button">Recompute Benchmark</button>
+          <div class="cta-bar">
+            <button id="runAmlAttackBtn" class="btn btn-primary btn-grow" type="button">Run Attack vs. Defense</button>
+            <button id="refreshAmlMetricsBtn" class="btn btn-soft" type="button">Recompute Metrics</button>
           </div>
         </div>
       </div>
 
-      <div id="amlError" class="error-box hidden" role="alert"></div>
-      <div id="amlAttackResult" class="hidden stack">
-        <div class="section-box">
-          <span class="label-sm">Perturbed Adversarial Message (Sent by Attacker)</span>
-          <pre id="amlAttackedText" class="plain-pre"></pre>
+      <div id="amlError" class="alert-error hidden" role="alert"></div>
+      <div id="amlAttackResult" class="hidden stack-sm">
+        <div class="subcard">
+          <span class="field-caption">Perturbed Adversarial Input (Attacker Output)</span>
+          <pre id="amlAttackedText" class="code-text"></pre>
         </div>
         <div class="two-cols" id="amlCompareGrid"></div>
       </div>
     </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>Held-Out Evaluation Metrics (Clean vs. Under Adversarial Attack)</h2>
-        <span id="amlDatasetMeta" class="muted">Loading benchmark...</span>
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Measured Held-Out Evaluation Benchmark</h2>
+          <p id="amlDatasetMeta" class="panel-sub">Loading evaluation metrics...</p>
+        </div>
       </div>
       <div class="table-wrap">
         <table class="metrics-table">
@@ -395,37 +441,41 @@
   </section>
 
   <!-- 5. SAFETY GUIDE -->
-  <section id="guideView" class="container home-stack hidden">
-    <section class="card">
-      <div class="card-head">
-        <h2>Everyday Digital Safety Guide</h2>
-        <span class="muted">Plain rules that prevent 90% of common scams</span>
+  <section id="guideView" class="page-wrap stack-md hidden">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Everyday Digital Safety Guide</h2>
+          <p class="panel-sub">Simple verification habits that stop the most common Indian scams</p>
+        </div>
       </div>
-      <div class="guide-grid">
-        <div class="detail-card">
-          <h4>1. UPI &amp; QR Code Rule</h4>
-          <p class="body-sm">Scanning a QR code or entering your UPI PIN <strong>always sends money out</strong>. You never scan a QR code or enter your PIN to receive a refund, cashback, prize, or OLX buyer payment.</p>
+      <div class="two-cols">
+        <div class="subcard">
+          <h4>1. The Golden UPI &amp; QR Rule</h4>
+          <p class="body-sm">Scanning a QR code or entering your UPI PIN <strong>always sends money out</strong>. You never scan a QR or enter a PIN to receive a refund, cashback, prize, or OLX payment.</p>
         </div>
-        <div class="detail-card">
-          <h4>2. Fake Walk-In &amp; Internship Traps</h4>
-          <p class="body-sm">Watch out for WhatsApp interview invites with no registered company name, promises of a branch within 10 km, offline-only insistence, or requests for registration, training, ID, or deposit fees.</p>
+        <div class="subcard">
+          <h4>2. Spotting Walk-In Job &amp; Internship Traps</h4>
+          <p class="body-sm">Verify the registered company name and official email domain. Be extra cautious of "nearest branch within 10 km" promises, offline-only pressure, or any fee/deposit request.</p>
         </div>
-        <div class="detail-card">
-          <h4>3. "Digital Arrest" Calls Are Always Fake</h4>
-          <p class="body-sm">Indian Police, CBI, ED, TRAI, and Customs never arrest anyone on WhatsApp or Skype video calls, and never ask you to transfer money into an "RBI verification account".</p>
+        <div class="subcard">
+          <h4>3. "Digital Arrest" Video Calls Are Always Fake</h4>
+          <p class="body-sm">Indian Police, CBI, ED, TRAI, and Customs never arrest anyone over Skype or WhatsApp video, and never ask for "RBI safe custody" transfers.</p>
         </div>
-        <div class="detail-card">
+        <div class="subcard">
           <h4>4. Never Install .APK Files from Chat</h4>
-          <p class="body-sm">Traffic challans, wedding invites, or bank updates sent as <code>.apk</code> files on WhatsApp can silently read your SMS OTPs. Only install apps from Google Play Store or Apple App Store.</p>
+          <p class="body-sm">RTO challans, wedding invites, or bank updates sent as <code>.apk</code> files can steal your SMS OTPs silently. Install apps only from Play Store or App Store.</p>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>Official Indian Reporting &amp; Verification Portals</h2>
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Official Indian Reporting &amp; Verification Portals</h2>
+        </div>
       </div>
-      <div id="allResourcesGrid" class="guide-grid"></div>
+      <div id="allResourcesGrid" class="two-cols"></div>
     </section>
   </section>
 

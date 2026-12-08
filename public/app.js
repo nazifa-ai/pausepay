@@ -22,6 +22,7 @@ const els = {
   goldenHourBox: document.getElementById("goldenHourBox"),
   verdictBox: document.getElementById("verdictBox"),
   verdictTier: document.getElementById("verdictTier"),
+  verdictCategoryPill: document.getElementById("verdictCategoryPill"),
   verdictHeadline: document.getElementById("verdictHeadline"),
   verdictSummary: document.getElementById("verdictSummary"),
   highlightedText: document.getElementById("highlightedText"),
@@ -120,7 +121,7 @@ function renderMessageResult(data) {
   els.emptyState.classList.add("hidden");
   els.resultWrap.classList.remove("hidden");
 
-  els.checkedTime.textContent = `Checked at ${new Date(data.inspectedAt).toLocaleTimeString()}`;
+  els.checkedTime.textContent = `Checked locally at ${new Date(data.inspectedAt).toLocaleTimeString()}`;
 
   if (data.goldenHourPlan) {
     const gh = data.goldenHourPlan;
@@ -136,8 +137,9 @@ function renderMessageResult(data) {
     els.goldenHourBox.classList.add("hidden");
   }
 
-  els.verdictBox.className = `verdict-box v-${data.riskLevel}`;
+  els.verdictBox.className = `verdict-banner v-${data.riskLevel}`;
   els.verdictTier.textContent = data.tierLabel;
+  els.verdictCategoryPill.textContent = data.detectedCategory;
   els.verdictHeadline.textContent = data.headline;
   els.verdictSummary.textContent = data.summary;
 
@@ -160,22 +162,10 @@ function renderMessageResult(data) {
     const rec = data.recruitmentAssessment;
     els.recruitmentBox.classList.remove("hidden");
     els.recruitmentContent.innerHTML = `
-      <div class="recruit-col">
-        <h5>Verified Info</h5>
-        <ul>${renderListItems(rec.verifiedInfo, "No verified company info found")}</ul>
-      </div>
-      <div class="recruit-col">
-        <h5>Missing Info</h5>
-        <ul>${renderListItems(rec.missingInfo, "Key employer details present")}</ul>
-      </div>
-      <div class="recruit-col">
-        <h5>Suspicious Indicators</h5>
-        <ul>${renderListItems(rec.suspiciousIndicators, "None")}</ul>
-      </div>
-      <div class="recruit-col">
-        <h5>Strong Fraud Indicators</h5>
-        <ul>${renderListItems(rec.strongFraudIndicators, "None")}</ul>
-      </div>
+      <div class="recruit-cell"><h5>Verified Info</h5><ul>${renderListItems(rec.verifiedInfo, "None found")}</ul></div>
+      <div class="recruit-cell"><h5>Missing Info</h5><ul>${renderListItems(rec.missingInfo, "Key details present")}</ul></div>
+      <div class="recruit-cell"><h5>Suspicious Signals</h5><ul>${renderListItems(rec.suspiciousIndicators, "None")}</ul></div>
+      <div class="recruit-cell"><h5>Strong Fraud Signals</h5><ul>${renderListItems(rec.strongFraudIndicators, "None")}</ul></div>
     `;
   } else {
     els.recruitmentBox.classList.add("hidden");
@@ -191,54 +181,60 @@ function renderMessageResult(data) {
   const cards = [];
   (data.urlFindings || []).forEach((u) => {
     cards.push(`
-      <div class="detail-card">
+      <div class="subcard">
         <div class="label-between">
           <h4>Link: ${escapeHtml(u.hostname || u.url)}</h4>
           <span class="status-pill st-${escapeHtml(u.riskLevel)}">${escapeHtml(u.status.replace(/_/g, " "))}</span>
         </div>
-        <ul>${renderListItems(u.indicators)}</ul>
+        <ul class="bullet-list">${renderListItems(u.indicators)}</ul>
       </div>`);
   });
 
   (data.upiFindings || []).forEach((up) => {
     const pillCls = up.status === "HIGH_RISK" ? "HIGH_RISK" : "CAUTION";
     cards.push(`
-      <div class="detail-card">
+      <div class="subcard">
         <div class="label-between">
           <h4>${escapeHtml(up.kind)}: ${escapeHtml(up.vpa || up.raw)}</h4>
           <span class="status-pill st-${pillCls}">${escapeHtml(up.status.replace(/_/g, " "))}</span>
         </div>
-        <div>Recipient: ${escapeHtml(up.payeeName)}${up.amount ? ` &bull; Amount: ₹${up.amount.toLocaleString("en-IN")}` : ""}</div>
-        <ul>${renderListItems(up.indicators)}</ul>
+        <p class="body-sm">Recipient: ${escapeHtml(up.payeeName)}${up.amount ? ` &bull; Amount: ₹${up.amount.toLocaleString("en-IN")}` : ""}</p>
+        <ul class="bullet-list">${renderListItems(up.indicators)}</ul>
       </div>`);
   });
 
   if (data.obfuscationFlags && data.obfuscationFlags.length > 0) {
     cards.push(`
-      <div class="detail-card">
+      <div class="subcard">
         <h4>Text Disguise / Obfuscation</h4>
-        <ul>${data.obfuscationFlags.map((f) => `<li>${escapeHtml(f.explanation)}</li>`).join("")}</ul>
+        <ul class="bullet-list">${data.obfuscationFlags.map((f) => `<li>${escapeHtml(f.explanation)}</li>`).join("")}</ul>
       </div>`);
   }
 
   if (data.mlInsights) {
     const ml = data.mlInsights;
+    const defPct = Math.round(ml.defended.scamProbability * 100);
+    const undefPct = Math.round(ml.undefended.scamProbability * 100);
     const feats = (ml.defended?.topFeatures || [])
       .map((f) => `${escapeHtml(f.feature)} (${f.contribution >= 0 ? "+" : ""}${f.contribution})`)
       .join(", ");
     cards.push(`
-      <div class="detail-card">
+      <div class="subcard">
         <h4>Local ML Classifier Signals</h4>
-        <p class="body-sm">
-          <strong>Defended TF-IDF Logistic Regression:</strong> ${ml.defended.predictedLabel === 1 ? "Flagged Scam" : "Safe"} (score ${ml.defended.scamProbability})<br/>
-          <strong>Undefended Naive Bayes:</strong> ${ml.undefended.predictedLabel === 1 ? "Flagged Scam" : "Missed / Safe"} (score ${ml.undefended.scamProbability})
-        </p>
-        ${feats ? `<p class="muted" style="margin:6px 0 0">Top learned features: ${feats}</p>` : ""}
+        <div class="prob-bar-wrap">
+          <div class="label-between"><span class="body-sm">Defended TF-IDF Logistic Regression</span><strong>${defPct}%</strong></div>
+          <div class="prob-track"><div class="prob-fill ${defPct >= 50 ? "prob-fill-danger" : "prob-fill-safe"}" style="width:${defPct}%"></div></div>
+        </div>
+        <div class="prob-bar-wrap">
+          <div class="label-between"><span class="body-sm">Undefended Naive Bayes Baseline</span><strong>${undefPct}%</strong></div>
+          <div class="prob-track"><div class="prob-fill ${undefPct >= 50 ? "prob-fill-danger" : "prob-fill-safe"}" style="width:${undefPct}%"></div></div>
+        </div>
+        ${feats ? `<p class="panel-sub" style="margin-top:8px">Top learned features: ${feats}</p>` : ""}
       </div>`);
   }
 
   if (cards.length === 0) {
-    cards.push(`<div class="detail-card">No links, UPI IDs, or text disguises were found inside this message.</div>`);
+    cards.push(`<div class="subcard">No links, UPI IDs, or obfuscation tricks were found in this message.</div>`);
   }
   els.detailsContent.innerHTML = cards.join("");
 
@@ -255,7 +251,7 @@ async function runMessageCheck() {
   }
 
   els.checkBtn.disabled = true;
-  els.checkBtn.textContent = "Checking...";
+  els.checkBtn.textContent = "Analyzing...";
   try {
     const res = await fetch("/api/check", {
       method: "POST",
@@ -277,7 +273,7 @@ async function runMessageCheck() {
     showBoxError(els.messageError, err.message);
   } finally {
     els.checkBtn.disabled = false;
-    els.checkBtn.textContent = "Check Message";
+    els.checkBtn.textContent = "Analyze Message";
   }
 }
 
@@ -295,13 +291,13 @@ async function runLinkCheck(overrideUrl) {
   const tierText = u.riskLevel === "HIGH_RISK" ? "RED: HIGH RISK" : u.riskLevel === "LOW_RISK" ? "GREEN: LOW RISK" : "YELLOW: CAUTION";
 
   els.quickUrlResult.innerHTML = `
-    <div class="detail-card">
+    <div class="subcard">
       <div class="label-between">
         <h4>Website: ${escapeHtml(u.hostname || u.url)}</h4>
         <span class="status-pill st-${escapeHtml(u.riskLevel)}">${tierText}</span>
       </div>
-      <p class="body-sm" style="margin:4px 0">Status: <strong>${escapeHtml(u.status.replace(/_/g, " "))}</strong>${u.impersonatedBrand ? ` &bull; Impersonating: <strong>${escapeHtml(u.impersonatedBrand)}</strong>` : ""}</p>
-      <ul>${renderListItems(u.indicators)}</ul>
+      <p class="body-sm" style="margin:6px 0">Status: <strong>${escapeHtml(u.status.replace(/_/g, " "))}</strong>${u.impersonatedBrand ? ` &bull; Impersonating: <strong>${escapeHtml(u.impersonatedBrand)}</strong>` : ""}</p>
+      <ul class="bullet-list">${renderListItems(u.indicators)}</ul>
     </div>`;
 }
 
@@ -340,19 +336,19 @@ async function inspectDecodedQrPayload(payload) {
   const upi = data.upiDetails;
 
   els.qrResultBox.innerHTML = `
-    <div class="detail-card">
+    <div class="subcard">
       <div class="label-between">
         <h4>Payload Type: ${escapeHtml(data.payloadType.replace(/_/g, " "))}</h4>
         <span class="status-pill st-${escapeHtml(data.riskLevel)}">${tierText}</span>
       </div>
-      <p class="body-sm" style="margin:4px 0">${escapeHtml(data.safetyNotice)}</p>
-      <div class="section-box" style="margin:8px 0">
-        <span class="label-sm">Decoded QR Content (Not Opened)</span>
-        <pre class="plain-pre">${escapeHtml(data.rawPayload)}</pre>
+      <p class="body-sm" style="margin:6px 0">${escapeHtml(data.safetyNotice)}</p>
+      <div style="margin:8px 0">
+        <span class="field-caption">Decoded QR Content (Not Opened)</span>
+        <pre class="code-text">${escapeHtml(data.rawPayload)}</pre>
       </div>
       ${upi ? `
-      <div class="section-box" style="margin:8px 0">
-        <span class="label-sm">Decoded UPI Details</span>
+      <div style="margin:8px 0">
+        <span class="field-caption">Decoded UPI Payment Details</span>
         <p class="body-sm">
           <strong>UPI ID:</strong> ${escapeHtml(upi.vpa || "Missing")}<br/>
           <strong>Recipient:</strong> ${escapeHtml(upi.payeeName)}<br/>
@@ -360,8 +356,8 @@ async function inspectDecodedQrPayload(payload) {
           <strong>Note:</strong> ${escapeHtml(upi.note || "None")}
         </p>
       </div>` : ""}
-      <span class="label-sm">Warning Signs &amp; Explanation</span>
-      <ul>${renderListItems(data.warnings)}</ul>
+      <span class="field-caption">Warning Signs &amp; Explanation</span>
+      <ul class="bullet-list">${renderListItems(data.warnings)}</ul>
       <p class="body-sm" style="margin-top:8px"><strong>Recommended Action:</strong> ${escapeHtml(data.recommendedAction)}</p>
     </div>`;
 }
@@ -393,7 +389,7 @@ async function handleQrBlobOrFile(blobOrFile) {
 
     const decodedText = await decodeImageElementWithQr(img);
     if (!decodedText) {
-      els.qrResultBox.innerHTML = `<div class="error-box">No readable QR code was found in this image. Try a clearer, uncropped QR photo.</div>`;
+      els.qrResultBox.innerHTML = `<div class="alert-error">No readable QR code was found in this image. Try a clearer, uncropped QR photo.</div>`;
       return;
     }
     await inspectDecodedQrPayload(decodedText);
@@ -472,31 +468,34 @@ async function runAmlAttackDemo() {
     const uClean = d.beforeAttack.undefendedMl;
     const uAtt = d.underAttack.undefendedMl;
     const dAtt = d.underAttack.defendedMl;
+    const uPct = Math.round(uAtt.scamProbability * 100);
+    const dPct = Math.round(dAtt.scamProbability * 100);
     const topFeats = (dAtt.topFeatures || []).map((f) => `${escapeHtml(f.feature)} (${f.contribution})`).join(", ");
 
     els.amlCompareGrid.innerHTML = `
-      <div class="detail-card">
+      <div class="subcard">
         <div class="label-between">
           <h4>Undefended Naive Bayes</h4>
           <span class="status-pill st-${uAtt.predictedLabel === 1 ? "HIGH_RISK" : "LOW_RISK"}">
-            ${uAtt.predictedLabel === 1 ? "Caught" : "Fooled (Predicted Safe!)"}
+            ${uAtt.predictedLabel === 1 ? "Caught" : "Fooled (Predicted Safe)"}
           </span>
         </div>
-        <p class="body-sm">
-          Before attack: score <strong>${uClean.scamProbability}</strong><br/>
-          Under attack: score <strong>${uAtt.scamProbability}</strong> (${uAtt.matchedVocabTokens}/${uAtt.totalInputTokens} tokens recognized)
-        </p>
+        <div class="prob-bar-wrap">
+          <div class="label-between"><span class="body-sm">Before: ${Math.round(uClean.scamProbability * 100)}% &rarr; Under Attack:</span><strong>${uPct}%</strong></div>
+          <div class="prob-track"><div class="prob-fill ${uPct >= 50 ? "prob-fill-danger" : "prob-fill-safe"}" style="width:${uPct}%"></div></div>
+        </div>
+        <p class="panel-sub" style="margin-top:8px">${uAtt.matchedVocabTokens}/${uAtt.totalInputTokens} raw tokens matched vocabulary</p>
       </div>
-      <div class="detail-card">
+      <div class="subcard">
         <div class="label-between">
           <h4>PausePay Defended Pipeline</h4>
           <span class="status-pill st-${escapeHtml(d.underAttack.pausepayRiskLevel)}">${escapeHtml(d.underAttack.pausepayVerdict)}</span>
         </div>
-        <p class="body-sm">
-          Defended ML score: <strong>${dAtt.scamProbability}</strong><br/>
-          Obfuscations stripped: <strong>${d.underAttack.obfuscationDetected.length}</strong><br/>
-          Top learned features: ${topFeats || "N/A"}
-        </p>
+        <div class="prob-bar-wrap">
+          <div class="label-between"><span class="body-sm">Defended ML Score Under Attack:</span><strong>${dPct}%</strong></div>
+          <div class="prob-track"><div class="prob-fill ${dPct >= 50 ? "prob-fill-danger" : "prob-fill-safe"}" style="width:${dPct}%"></div></div>
+        </div>
+        <p class="panel-sub" style="margin-top:8px">Obfuscations stripped: ${d.underAttack.obfuscationDetected.length} &bull; Top features: ${topFeats || "N/A"}</p>
       </div>`;
 
     await loadAmlBenchmark();
@@ -514,10 +513,10 @@ async function init() {
 
     els.allResourcesGrid.innerHTML = (resData.resources || [])
       .map((r) => `
-        <div class="detail-card">
+        <div class="subcard">
           <h4>${escapeHtml(r.name)}</h4>
           <p class="body-sm">${escapeHtml(r.whenToUse)}</p>
-          <p style="margin:6px 0 0"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.contact)}</a></p>
+          <p style="margin:8px 0 0"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.contact)}</a></p>
         </div>`)
       .join("");
   } catch {
@@ -540,15 +539,13 @@ async function init() {
     els.scenarioButtons.appendChild(btn);
   });
 
-  // Top nav & Home action cards
-  document.querySelectorAll(".nav-tab").forEach((tab) => {
-    tab.addEventListener("click", () => switchView(tab.dataset.view));
+  document.querySelectorAll("[data-view]").forEach((btn) => {
+    btn.addEventListener("click", () => switchView(btn.dataset.view));
   });
-  document.querySelectorAll(".action-card").forEach((card) => {
+  document.querySelectorAll(".feature-card").forEach((card) => {
     card.addEventListener("click", () => switchView(card.dataset.jump, card.dataset.focus || null));
   });
 
-  // Result subtabs
   document.querySelectorAll(".subtab").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".subtab").forEach((t) => t.classList.remove("active"));
@@ -558,7 +555,6 @@ async function init() {
     });
   });
 
-  // Voice dictation
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
     els.dictateBtn.disabled = true;
@@ -599,13 +595,11 @@ async function init() {
     showBoxError(els.messageError, "");
   });
 
-  // Link Inspector
   els.quickUrlBtn.addEventListener("click", () => runLinkCheck());
   document.querySelectorAll(".preset-url").forEach((b) => {
     b.addEventListener("click", () => runLinkCheck(b.dataset.url));
   });
 
-  // QR Upload & Sample QR buttons
   els.qrBrowseBtn.addEventListener("click", () => els.qrFileInput.click());
   els.qrFileInput.addEventListener("change", (e) => handleQrBlobOrFile(e.target.files?.[0]));
   els.qrDropzone.addEventListener("dragover", (e) => { e.preventDefault(); els.qrDropzone.classList.add("dragover"); });
@@ -629,7 +623,6 @@ async function init() {
     });
   });
 
-  // Copy / Save Incident
   document.getElementById("copyAskBackBtn").addEventListener("click", (e) => {
     if (state.lastResult) copyText(state.lastResult.askBackQuestion, e.target);
   });
