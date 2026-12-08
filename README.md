@@ -2,7 +2,7 @@
 
 A privacy-first digital scam prevention assistant for everyday Indian citizens, combining a **local hybrid Machine Learning + behavioral risk engine**, **walk-in recruitment fraud detection**, **static URL & QR code inspection**, **Golden-Hour damage-control guidance**, and an **Adversarial ML Attack vs. Defense Lab**.
 
-> Built for **PromptWars x Kotlin User Group Pune** (*"Build Solutions That Matter"*).
+> 
 
 ---
 
